@@ -36,6 +36,9 @@ npm run build
 
 Artifacts: `target/release/bundle/msi/` and `target/release/bundle/nsis/`.
 
-## CI
+## CI (GitHub Actions)
 
-Use **GitHub Actions → Build Windows desktop installer**.
+GitHub rejects pushes that add workflow files unless your token includes the **`workflow` scope**.
+
+1. Copy [`workflow-templates/tauri-windows.yml`](workflow-templates/tauri-windows.yml) to `.github/workflows/tauri-windows.yml` in this repo (or authenticate with workflow scope and push workflows from CLI).
+2. Use **GitHub Actions → workflow → Run workflow** to build installers.
